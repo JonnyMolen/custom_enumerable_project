@@ -46,61 +46,79 @@ module Enumerable
   # my_all
   def my_all?
     index = 0
+    # goes through each item in the array
     while index < self.length
+      #block does not have all the items so it returns false
       unless yield self[index]
         return false
       end
       index += 1
     end
+    #block returns true if all items
     return true
   end
 
   # my_any
   def my_any?
     index = 0
+    #goes through each item in the array
     while index < self.length
+      #block if there is at least one item, it returns true
       if yield self[index]
         return true
       end
       index += 1
     end
+    #block returns false if no items are there
     return false
   end
 
   #my_none
   def my_none?
     index = 0
+    #loops through each item
     while index < self.length
+      #if there are any items, return false
       if yield self[index]
         return false
       end
       index += 1
     end
+    #if there are no items, return true
     return true
   end
 
   #my_count
   def my_count
+    #no block? return how many items there are
     return self.length unless block_given?
+    #keeps track of items counted
     counted_items = 0
     index = 0
+    #loops through the array
     while index < self.length
+      #if block says yes, add teh item
       if yield self[index]
         counted_items += 1
       end
       index += 1
     end
+    #return the counted_items amount
     counted_items
   end
 
   #my_inject
   def my_inject(initial_value)
+    # running total starts at the value we were given
     total = initial_value
     index = 0
+    # goes through each item in the array
     while index < self.length
+      # sends the total and the item to the block, the answer becomes the new total
       total = yield(total, self[index])
       index += 1
     end
+    # returns the final total
     total
   end
 
