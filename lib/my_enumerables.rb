@@ -8,4 +8,16 @@ end
 # to this method
 class Array
   # Define my_each here
+  def my_each
+    #return enumerator unless a block is given
+    return to_enum(:my_each) unless block_given?
+    #sets index at 0
+    index = 0
+    #loop through index
+    while index < self.length
+      yield self[index]
+      index += 1
+    end
+    self
+  end
 end
