@@ -29,20 +29,32 @@ module Enumerable
     selected_items
   end
 
+  # My_Map
   def my_map
     return to_enum(:my_map) unless block_given?
-    #creates array of selected items
+    #creates array of mapped items
     mapped_items = []
     index = 0
     #goes through array
     while index < self.length
-      #if yielding one item spot, add it to selected_items
+      #grabs the item and sends it to the block, mapped_items
       mapped_items << yield(self[index])
       index += 1
     end
     mapped_items
   end
 
+  # my_all
+  def my_all?
+    index = 0
+    while index < self.length
+      unless yield self[index]
+        return false
+      end
+      index += 1
+    end
+    return true
+  end
 
 end
 
