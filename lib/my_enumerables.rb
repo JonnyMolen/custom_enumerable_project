@@ -68,6 +68,7 @@ module Enumerable
     return false
   end
 
+  #my_none
   def my_none?
     index = 0
     while index < self.length
@@ -79,7 +80,21 @@ module Enumerable
     return true
   end
 
-  
+  #my_count
+  def my_count
+    return self.length unless block_given?
+    counted_items = 0
+    index = 0
+    while index < self.length
+      if yield self[index]
+        counted_items += 1
+      end
+      index += 1
+    end
+    counted_items
+  end
+
+
 end
 
 
