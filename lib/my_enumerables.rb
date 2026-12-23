@@ -56,7 +56,21 @@ module Enumerable
     return true
   end
 
+  # my_any
+  def my_any?
+    index = 0
+    while index < self.length
+      if yield self[index]
+        return true
+      end
+      index += 1
+    end
+    return false
+  end
+
+
 end
+
 
 # You will first have to define my_each
 # on the Array class. Methods defined in
