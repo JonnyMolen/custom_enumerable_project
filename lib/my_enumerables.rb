@@ -15,10 +15,12 @@ module Enumerable
   # My_Select
   def my_select
     return to_enum(:my_select) unless block_given?
-
+    #creates array of selected items
     selected_items = []
     index = 0
+    #goes through array
     while index < self.length
+      #if yielding one item spot, add it to selected_items
       if yield self[index]
         selected_items << self[index]
       end
@@ -26,6 +28,21 @@ module Enumerable
     end
     selected_items
   end
+
+  def my_map
+    return to_enum(:my_map) unless block_given?
+    #creates array of selected items
+    mapped_items = []
+    index = 0
+    #goes through array
+    while index < self.length
+      #if yielding one item spot, add it to selected_items
+      mapped_items << yield(self[index])
+      index += 1
+    end
+    mapped_items
+  end
+
 
 end
 
