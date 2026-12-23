@@ -1,5 +1,6 @@
 module Enumerable
   # Your code goes here
+  # Each_With_Index
   def my_each_with_index
     return to_enum(:my_each_with_index) unless block_given?
 
@@ -10,6 +11,22 @@ module Enumerable
     end
     self
   end
+
+  # My_Select
+  def my_select
+    return to_enum(:my_select) unless block_given?
+
+    selected_items = []
+    index = 0
+    while index < self.length
+      if yield self[index]
+        selected_items << self[index]
+      end
+      index += 1
+    end
+    selected_items
+  end
+
 end
 
 # You will first have to define my_each
