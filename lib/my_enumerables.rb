@@ -3,7 +3,6 @@ module Enumerable
   # Each_With_Index
   def my_each_with_index
     return to_enum(:my_each_with_index) unless block_given?
-
     index = 0
     while index < self.length
       yield self[index], index
@@ -94,6 +93,16 @@ module Enumerable
     counted_items
   end
 
+  #my_inject
+  def my_inject(initial_value)
+    total = initial_value
+    index = 0
+    while index < self.length
+      total = yield(total, self[index])
+      index += 1
+    end
+    total
+  end
 
 end
 
