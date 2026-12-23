@@ -68,7 +68,18 @@ module Enumerable
     return false
   end
 
+  def my_none?
+    index = 0
+    while index < self.length
+      if yield self[index]
+        return false
+      end
+      index += 1
+    end
+    return true
+  end
 
+  
 end
 
 
